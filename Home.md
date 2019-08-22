@@ -46,12 +46,9 @@ dyn.run(1e-3, 1000)
 ```
 
 Sella provides an interface that is compatible with the [ASE Optimizer class](https://wiki.fysik.dtu.dk/ase/ase/optimize.html) interface.
-The `Sella` class takes the following optional arguments (default values are as specified):
 
-* `eta=1e-4`: The step size, in Angstrom, used for finite difference curvature estimation.
-* `delta0=1.3e-3`: The initial trust radius in units of Angstrom per degree of freedom.
-* `rho_inc=1.035`: The trust radius is increased when the ratio between the true change in energy and the predicted change in energy is between `rho_inc**-1` and `rho_inc`.
-* `sigma_inc=1.15`: The factor by which the current trust radius is increased if the condition described above has been met.
-* `rho_dec=5.0`: The trust radius is decreased when the ratio between the true change in energy and the predicted change in energy is below `rho_dec**-1` or above `rho_dec`.
-* `sigma_dec=0.65`: The factor by which the current trust radius is decreased if the condition described above has been met.
-* `gamma=0.4`: The convergence criterion for the iterative diagonalization algorithm.
+***
+
+For an overview of the hyperparameters available in Sella, see the [hyperparameters](https://github.com/zadorlab/sella/wiki/Hyperparameters) page.
+
+To learn how to perform constrained saddle point refinement, see the [constraints](https://github.com/zadorlab/sella/wiki/Constraints) page.
