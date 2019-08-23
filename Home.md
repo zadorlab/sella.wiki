@@ -8,11 +8,10 @@ We suggest you follow the [ASE tutorial](https://wiki.fysik.dtu.dk/ase/tutorials
 
 ## Installing Sella
 
-The best way to install Sella is with the command `pip install sella`. (TODO: this doesn't work yet!)
+`pip install sella`
 
-Sella can also be installed by checking out this repository and running the command `python setup.py install --user`.
-This requires Python 3.5+, NumPy, and Cython.
-Sella also requires SciPy and ASE, which will be installed automatically if they aren't already available.
+This requires Python 3.5+ and Numpy.
+ASE, SciPy, and a newer version of Numpy will be installed automatically if necessary.
 
 ## Running Sella
 
