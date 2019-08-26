@@ -52,5 +52,5 @@ The `dihedrals` entry specifies which dihedral angles defined by four atom indic
 Additionally, Sella will remove translational and rotational degrees of freedom by default whenever possible.
 Each translational degree of freedom is removed unless an atom is fixed in the corresponding direction.
 If the system is aperiodic and has one or fewer fixed atom, all rotational degrees of freedom will be removed.
-If the system has two fixed atoms or is periodic in exactly one dimension, only one rotational degree of freedom will be removed.
+If the system has two fixed atoms or is periodic in exactly one dimension, two rotational degrees of freedom will be removed.
 In all other cases, no rotational degrees of freedom will be removed.
