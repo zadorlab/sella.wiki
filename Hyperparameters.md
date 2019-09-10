@@ -1,7 +1,7 @@
 # Hyperparameter overview
 
 Sella has a number of hyperparameters that can potentially have a large impact on performance.
-For more information, read our publication located at (NOT YET SUBMITTED, ADD THE URL LATER).
+For more information, read our publication located [on ChemRxiv](https://chemrxiv.org/articles/Accelerated_Saddle_Point_Refinement_Through_Full_Exploitation_of_Partial_Hessian_Diagonalization/9750512).
 
 ```python
 from sella import Sella
