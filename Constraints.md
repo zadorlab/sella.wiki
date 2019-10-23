@@ -37,15 +37,15 @@ The `bonds` entry specifies which pairs of atoms are to be kept at a fixed dista
 
 ### Angles
 
-The `angles` entry specifies which bending angle defined by three atom indices are to be kept fixed. Optionally, it is possible to specify a target angle (in degrees) for a given bend.
+The `angles` entry specifies which bending angle defined by three atom indices are to be kept fixed. Optionally, it is possible to specify a target angle (in radians) for a given bend.
 
-`angles = [(0, 1, 2), (0, 1, 3), ((1, 3, 4), 90)]` will fix the 0-1-2 and 0-1-3 bending angles to their current value and the 1-3-4 bending angle to 90 degrees.
+`angles = [(0, 1, 2), (0, 1, 3), ((1, 3, 4), pi/4)]` will fix the 0-1-2 and 0-1-3 bending angles to their current value and the 1-3-4 bending angle to 90 degrees.
 
 ### Dihedrals
 
-The `dihedrals` entry specifies which dihedral angles defined by four atom indices are to be kept fixed. Optionally, it is possible to specify a target angle (in degrees) for a given dihedral.
+The `dihedrals` entry specifies which dihedral angles defined by four atom indices are to be kept fixed. Optionally, it is possible to specify a target angle (in radians) for a given dihedral.
 
-`dihedrals = [(0, 1, 2, 3), (0, 1, 2, 4), ((1, 2, 3, 5), 180.)]` will fix the 0-1-2-3 and 0-1-2-4 dihedral angles to their current value and the 1-2-3-5 bending angle to 180 degrees.
+`dihedrals = [(0, 1, 2, 3), (0, 1, 2, 4), ((1, 2, 3, 5), pi/2)]` will fix the 0-1-2-3 and 0-1-2-4 dihedral angles to their current value and the 1-2-3-5 bending angle to 180 degrees.
 
 ## Translations and Rotations
 
