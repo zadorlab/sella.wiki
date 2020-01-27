@@ -15,7 +15,7 @@ These constraints can be passed to the `Sella` object:
 from sella import Sella
 ...
 dyn = Sella(myatoms,
-            constraints=dict(fix=[...],
+            constraints=dict(cart=[...],
                              bonds=[...],
                              angles=[...],
                              dihedrals=[...]))
@@ -23,9 +23,9 @@ dyn = Sella(myatoms,
 
 ### Fixing atoms
 
-The `fix` entry specifies which atoms are to be fixed in space, and optionally in what directions they are to be fixed. If no direction is specified, the atom will be fixed in all three directions.
+The `cart` entry specifies which atoms are to be fixed in space, and optionally in what directions they are to be fixed. If no direction is specified, the atom will be fixed in all three directions.
 
-`fix = [0, 1, 2, (3, 0), (3, 1)]` will fix atoms 0, 1, and 2 in space, while atom 3 will be fixed in both the X and Y directions, but will be free to move in the Z direction.
+`cart = [0, 1, 2, (3, 0), (3, 1)]` will fix atoms 0, 1, and 2 in space, while atom 3 will be fixed in both the X and Y directions, but will be free to move in the Z direction.
 
 Note: These are Cartesian directions, not crystal axes.
 
