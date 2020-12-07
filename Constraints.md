@@ -1,10 +1,11 @@
 # Constraints overview
 
-Sella currently supports four types of constraints:
-1. Fixing an atom in some or all dimensions
-2. Fixing the distance between two atoms
-3. Fixing the bending angle defined by three atoms
-4. Fixing the dihedral angle defined by four atoms
+Sella currently supports five types of constraints:
+1. Fixing the barycenter of one or more atoms in one or more directions (translation)
+2. Fixing the distance between two atoms (bond)
+3. Fixing the bending angle defined by three atoms (angle)
+4. Fixing the dihedral angle defined by four atoms (dihedral)
+5. Fixing net rotation of two or more atoms (rotation)
 
 If compatible ASE Constraint objects are found attached to the `Atoms` object passed to `Sella`, Sella will attempt to convert those constraints into its native format, but this process has not been thoroughly tested. Consider removing all Constraint objects and instead pass those constraints to `Sella` directly.
 
@@ -12,45 +13,137 @@ If compatible ASE Constraint objects are found attached to the `Atoms` object pa
 
 These constraints can be passed to the `Sella` object:
 ```python
-from sella import Sella
+from sella import Sella, Constraints
 ...
-dyn = Sella(myatoms,
-            constraints=dict(cart=[...],
-                             bonds=[...],
-                             angles=[...],
-                             dihedrals=[...]))
+cons = Constraints(myatoms)
+cons.fix_translation(...)
+cons.fix_bond(...)
+cons.fix_angle(...)
+cons.fix_dihedral(...)
+cons.fix_rotation(...)
+dyn = Sella(myatoms, constraints=cons)
 ```
 
-### Fixing atoms
+If you are using internal coordinates and wish to manually specify some internal coordinates, then the `Constraints` object must be passed to the `Internals` object constructor. In this case, it is not necessary to pass the `Constraints` object to `Sella`.
 
-The `cart` entry specifies which atoms are to be fixed in space, and optionally in what directions they are to be fixed. If no direction is specified, the atom will be fixed in all three directions.
+```python
+from sella import Sella, Constraints, Internals
 
-`cart = [0, 1, 2, (3, 0), (3, 1)]` will fix atoms 0, 1, and 2 in space, while atom 3 will be fixed in both the X and Y directions, but will be free to move in the Z direction.
+cons = Constraints(myatoms)
+cons.fix_...
+internals = Internals(myatoms, cons=cons)
+internals.add_...
+dyn = Sella(myatoms, internal=internals)
+```
 
-Note: These are Cartesian directions, not crystal axes.
+### Translation constraints
 
-### Bonds
+The `fix_translation` method can be used to fix the barycenter of one or more atoms in one or more Cartesian directions. This can be used to fix individual atoms in place by passing only a single atom index.
 
-The `bonds` entry specifies which pairs of atoms are to be kept at a fixed distance. Optionally, it is possible to specify the target distance between a given pair of atoms.
+Examples:
 
-`bonds = [(0, 1), (0, 2), ((1, 3), 1.5)]` will fix the distance between atoms 0 and 1 and between atoms 0 and 2 to their current distance. It will also fix the distance between atoms 1 and 3 to 1.5 Angstrom, regardless of the current distance.
+```python
+# Fix atom 0 in the x, y, and z directions
+cons.fix_translation(0)
 
-### Angles
+# Fix atom 1 in only the x direction (note: 0, 1, and 2 correspond with x, y, and z respectively)
+cons.fix_translation(1, dim=0)
 
-The `angles` entry specifies which bending angle defined by three atom indices are to be kept fixed. Optionally, it is possible to specify a target angle (in radians) for a given bend.
+# Fix barycenter of atoms 2, 3, and 4 in all three directions
+cons.fix_translation((2, 3, 4))
 
-`angles = [(0, 1, 2), (0, 1, 3), ((1, 3, 4), pi/4)]` will fix the 0-1-2 and 0-1-3 bending angles to their current value and the 1-3-4 bending angle to 90 degrees.
+# Fix net translation of the whole system in all three directions
+cons.fix_translation()
+```
 
-### Dihedrals
+### Bond constraints
 
-The `dihedrals` entry specifies which dihedral angles defined by four atom indices are to be kept fixed. Optionally, it is possible to specify a target angle (in radians) for a given dihedral.
+The `fix_bond` method is used to constrain the distance between two atoms to a fixed distance.
 
-`dihedrals = [(0, 1, 2, 3), (0, 1, 2, 4), ((1, 2, 3, 5), pi/2)]` will fix the 0-1-2-3 and 0-1-2-4 dihedral angles to their current value and the 1-2-3-5 bending angle to 180 degrees.
+Examples:
 
-## Translations and Rotations
+```python
+# Fixes the in-cell distance between atoms 0 and 1 to the current distance.
+cons.fix_bond((0, 1))
 
-Additionally, Sella will remove translational and rotational degrees of freedom by default whenever possible.
-Each translational degree of freedom is removed unless an atom is fixed in the corresponding direction.
-If the system is aperiodic and has one or fewer fixed atom, all rotational degrees of freedom will be removed.
-If the system has two fixed atoms or is periodic in exactly one dimension, two rotational degrees of freedom will be removed.
-In all other cases, no rotational degrees of freedom will be removed.
+# Fixes the in-cell distance between atoms 1 and 2 to 1.5 Angstrom.
+# NOTE: This doesn't immediately change the geometry!
+cons.fix_bond((1, 2), target=1.5)
+
+# Fixes the minimum image convention distance between atoms 2 and 3 to the current distance.
+cons.fix_bond((2, 3), mic=True)
+
+# Fixes the distance between atoms 3 and 4 through the (2, 0, -1) periodic cell direction to the current distance.
+# NOTE: the mic and ncvecs keyword arguments are incompatible, and cannot be used simultaneously.
+cons.fix_bond((3, 4), ncvecs=((2, 0, -1),))
+```
+
+### Angle constraints
+
+The `fix_angle` method is used to constrain the bending angle formed by three atoms to a specific value.
+
+Examples:
+
+```python
+# Fix the in-cell 0-1-2 bending angle to its current value
+cons.fix_angle((0, 1, 2))
+
+# Fix the in-cell 1-2-3 bending angle to 120 degrees
+# NOTE: This doesn't immediately change the geometry!
+cons.fix_angle((1, 2, 3), target=120)
+
+# Fix the minimum-image convention 2-3-4 bending angle to its current value
+cons.fix_angle((2, 3, 4), mic=True)
+
+# Fix the 3-4-5 bending angle to its current value,
+# where the 3-4 bond is in the (2, 0, -1) cell direction,
+# and the 4-5 bond is in the (0, 1, -1) cell direction
+# NOTE: the mic and ncvecs keyword arguments are incompatible, and cannot be used simultaneously.
+cons.fix_angle((3, 4, 5), ncvecs=((2, 0, -1), (0, 1, -1)))
+```
+
+### Dihedral constraints
+
+The `fix_dihedral` method is used to constrain the dihedral formed by four atoms to a specific value.
+
+Examples:
+
+```python
+# Fix the in-cell 0-1-2-3 dihedral angle to its current value
+cons.fix_dihedral((0, 1, 2, 3))
+
+# Fix the in-cell 1-2-3-4 dihedral to 180 degrees
+# NOTE: This doesn't immediately change the geometry!
+cons.fix_dihedral((1, 2, 3, 4), target=180)
+
+# Fix the minimum-image convention 2-3-4-5 dihedral to its current value
+cons.fix_dihedral((2, 3, 4, 5), mic=True)
+
+# Fix the 3-4-5-6 dihedral angle to its current value,
+# where the 3-4 bond is in the (2, 0, -1) cell direction,
+# the 4-5 bond is in the (0, 1, -1) cell direction,
+# and the 5-6 bond is in the (-1, 0, 2) cell direction
+# NOTE: the mic and ncvecs keyword arguments are incompatible, and cannot be used simultaneously.
+cons.fix_dihedral((3, 4, 5, 6), ncvecs=((2, 0, -1), (0, 1, -1), (-1, 0, 2)))
+```
+
+### Rotational constraints
+
+The `fix_rotation` method is used to constrain the rotation of a cluster of atoms in one or more directions.
+
+NOTE: While it is technically possible to constrain rotation in just one or two directions, it is currently difficult to control which rotational directions are actually being constrained. Users are advised only to use `fix_rotation` if they wish to remove all rotational degrees of freedom from a cluster of atoms.
+
+NOTE: `fix_rotation` does not currently support periodic boundary conditions. It is currently only possible to constrain rotation of a cluster of atoms in the same periodic cell.
+
+Examples:
+
+```python
+# Fix net rotation of atoms 0 and 1
+cons.fix_rotation((0, 1))
+
+# Fix net rotation of atoms 0, 1, and 2
+cons.fix_rotation((0, 1, 2))
+
+# Fix net rotation of the whole system
+cons.fix_rotation()
+```
