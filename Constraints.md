@@ -24,7 +24,7 @@ cons.fix_rotation(...)
 dyn = Sella(myatoms, constraints=cons)
 ```
 
-If you are using internal coordinates and wish to manually specify some internal coordinates, then the `Constraints` object must be passed to the `Internals` object constructor. In this case, it is not necessary to pass the `Constraints` object to `Sella`.
+If you are using internal coordinates and wish to manually specify some internal coordinates ([[see page on Internal Coordinates|Internal Coordinates]]), then the `Constraints` object must be passed to the `Internals` object constructor. In this case, it is not necessary to pass the `Constraints` object to `Sella`.
 
 ```python
 from sella import Sella, Constraints, Internals
