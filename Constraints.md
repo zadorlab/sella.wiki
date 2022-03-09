@@ -7,7 +7,7 @@ Sella currently supports five types of constraints:
 4. Fixing the dihedral angle defined by four atoms (dihedral)
 5. Fixing net rotation of two or more atoms (rotation)
 
-If compatible ASE Constraint objects are found attached to the `Atoms` object passed to `Sella`, Sella will convert those constraints into its native format. Note that if the ASE Atoms object has an attached constraint of a type which is not currently supported, Sella will raise a `RuntimeError`.
+If compatible ASE Constraint objects are found attached to the `Atoms` object passed to `Sella`, Sella will convert those constraints into its native format. Note that if the ASE `Atoms` object has an attached constraint of a type which is not currently supported, Sella will raise a `RuntimeError`.
 
 ## Specifying constraints
 
