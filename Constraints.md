@@ -262,6 +262,9 @@ my_coord = BondDiff((0, 1, 2))
 ```
 
 This will create a coordinate which represents the difference between the `0-1` bond distance and the `1-2` bond distance.
+You may check the accuracy of the Jacobian and Hessian with the `my_coord.check_gradient` and `my_coord.check_hessian` methods, respectively.
+These methods accept an ASE `Atoms` object as an argument and will raise an error and return a value of `False` if a discrepancy is found; otherwise, they will return `True`.
+
 The constraint can be added to your Constraints instance using the `fix_other` method:
 ```python
 def fix_other(coord, target=None, comparator='eq', replace_ok=True)
