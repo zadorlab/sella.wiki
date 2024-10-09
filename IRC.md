@@ -24,3 +24,5 @@ The keywords `eta` and `gamma` are described on the [hyperparameters documentati
 `IRC` inherits from the ASE `Optimizer` class, and largely follows its API. Unlike `Optimizer`, the `IRC.run()` method accepts the keyword `direction`, which specifies whether  IRC should be run in the "forward" or "reverse" directions.
 
 Note that which direction is forward and which is reverse is completely arbitrary! However, if you are interested in the full IRC, you can call `opt.run` twice: once with `direction='forward'` and once with `direction='reverse'`. This guarantees that you will obtain the whole IRC, contained in the trajectory file (in this example, `irc.traj`).
+
+If an IRC inner iteration fails, the IRC calculation stops by default. However, if the keyword argument `keep_going` is set as `keep_going=True`, the IRC optimization will print a warning that the trajectory is no longer accurate, but it will continue with the IRC. This helps when IRC is used as a way of finding connected minima, and the exactness of the entire IRC trajectory is of lesser relevance.
